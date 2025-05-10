@@ -4,9 +4,6 @@
 `config/asyncparticles/asyncparticles-mixin.properties`
 ## Default
 ```properties
-#particle$noCulling: comma-separated list of particle classes that should not be culled.
-#particle$noLightCache: comma-separated list of particle classes that should not use the light cache.
-#particle$lockRequired: comma-separated list of particle classes that require a spin lock.
 particle$noLightCache=dev.shadowsoffire.gateways.client.GatewayParticle,\
 com.chailotl.particular.particles.FireflyParticle,com.lowdragmc.photon.client.gameobject.FXObject,\
 net.diebuddies.minecraft.weather.WeatherParticle
@@ -26,8 +23,16 @@ com.brandon3055.draconicevolution.client.render.effect.ExplosionFX,\
 com.brandon3055.draconicevolution.client.render.effect.CrystalFXWireless,\
 com.lowdragmc.photon.client.gameobject.FXObject
 ```
-### particle$noCulling
-- 禁用剔除
+### 'particle$noCulling'
+- 对特定的粒子类禁用剔除
+### 'particle$noLightCache'
+- 对特定的粒子类禁用光照缓存
+### 'particle$lockProvider' and 'particle$lockRequired'
+- 提供锁或需要加锁的粒子类
+- 用于在`tick`和`render`方法上加一个自旋锁
+- 有时一个类不会同时实现`tick`和`render`方法，此时需要：
+  - 将实现了实现`tick`或`render`方法的**最终子类**加入'particle$lockRequired'
+  - 将实现了实现`tick`或`render`方法的**最终子类**的**最小公共父类**加入'particle$lockProvider'
 ### 实现原理
 在预启动阶段读取原始Mixin类文件的字节码，修改其目标类和类名，生成一份字节码。  
 因为Mixin的本质不是Java类，不会被JVM加载，因此只需保存一个“生成的完整类名->byte[]”的Map即可，且不需要严格遵守类文件格式。  
