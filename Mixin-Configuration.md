@@ -63,7 +63,7 @@ Mixin被应用时会从`MixinConfig`拿到`MixinService`拿到`ClassBytecodeProv
 - Used to add a spinlock to the `tick` and `render` methods
 - Sometimes a class does not implement both `tick` and `render` methods, in which case:
   - Add the **final subclass** that implements either `tick` or `render` to `'particle$lockRequired'`
-  - Add the **minimal common parent class** of that final subclass to `'particle$lockProvider'`
+  - Add the **minimal common parent class** of that **final subclass** to `'particle$lockProvider'`
 
 ### Implementation Details
 
