@@ -33,7 +33,7 @@ com.lowdragmc.photon.client.gameobject.FXObject
 - 有时一个类不会同时实现`tick`和`render`方法，此时需要：
   - 将实现了实现`tick`或`render`方法的**最终子类**加入'particle$lockRequired'
   - 将实现了实现`tick`或`render`方法的**最终子类**的**最小公共父类**加入'particle$lockProvider'
-### 实现原理
+## 实现原理
 在预启动阶段读取原始Mixin类文件的字节码，修改其目标类和类名，生成一份字节码。  
 
 因为Mixin的本质不是Java类，不会被JVM加载，因此只需保存一个“生成的完整类名->byte[]”的Map即可(未来可能会将它持久化以减少内存占用)，且不需要严格遵守类文件格式。  
@@ -65,7 +65,7 @@ Mixin被应用时会从`MixinConfig`拿到`MixinService`拿到`ClassBytecodeProv
   - Add the **final subclass** that implements either `tick` or `render` to `'particle$lockRequired'`
   - Add the **minimal common parent class** of that **final subclass** to `'particle$lockProvider'`
 
-### Implementation Details
+## Implementation Details
 
 During the pre-launch phase, the bytecode of the original Mixin class file is read. The target class and class name are modified to generate new bytecode.
 
