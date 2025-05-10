@@ -50,7 +50,7 @@ Mixin被应用时会从`MixinConfig`拿到`MixinService`拿到`ClassBytecodeProv
 
 具体实现见[此处](https://github.com/Harveykang/AsyncParticles/tree/1.20.1/2.0-dev/common/src/main/java/fun/qu_an/minecraft/asyncparticles/client/coremod/mixin_extension/target_modifier)。
 
-## The following content was translated by [Qwen 3](https://qwenlm.github.io/blog/qwen3/).
+# The following content was translated by [Qwen 3](https://qwenlm.github.io/blog/qwen3/).
 
 ### 'particle$noCulling'
 - Disables culling for specific particle classes
