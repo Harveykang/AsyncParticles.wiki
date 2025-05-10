@@ -35,7 +35,7 @@ com.lowdragmc.photon.client.gameobject.FXObject
   - 将实现了实现`tick`或`render`方法的**最终子类**的**最小公共父类**加入'particle$lockProvider'
 ### 实现原理
 在预启动阶段读取原始Mixin类文件的字节码，修改其目标类和类名，生成一份字节码。  
-因为Mixin的本质不是Java类，不会被JVM加载，因此只需保存一个“生成的完整类名->byte[]”的Map即可，且不需要严格遵守类文件格式。  
+因为Mixin的本质不是Java类，不会被JVM加载，因此只需保存一个“生成的完整类名->byte[]”的Map即可(未来可能会将它持久化以减少内存占用)，且不需要严格遵守类文件格式。  
 每个`xxx.mixins.json`对应一个`MixinConfig`和`IMixinConfigPlugin`。  
 `IMixinConfigPlugin`可以通过`getMixins`方法提供一份额外Mixin类的短名列表。  
 Mixin被应用时会从`MixinConfig`拿到`MixinService`拿到`ClassBytecodeProvider`，调用`getClassNode`，入参为Mixin的完整内部类名，其中就包括我们在`getMixins`提供的额外Mixin类。  
