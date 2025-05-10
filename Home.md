@@ -1,1 +1,2 @@
-Welcome to the AsyncParticles wiki!
+- [Main Configuration](./Main-Configuration)
+- [Mixin Configuration](./Mixin-Configuration)
