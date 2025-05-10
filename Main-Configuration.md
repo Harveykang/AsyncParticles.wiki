@@ -32,6 +32,8 @@
 ## Enums
 ### TickMode
 - Available values: `INTERRUPTIBLE`, `FORCE_COMPLETE`, `SYNCHRONOUSLY`.
+### RenderingMode
+- Available values: `DELAYED`, `COMPATIBILITY`, `SYNCHRONOUSLY`.
 ### FailBehavior
 - Available values: `RAISE_CRASH`, `MARK_AS_SYNC`.
 ### RainEffect
