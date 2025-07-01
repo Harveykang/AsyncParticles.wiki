@@ -45,6 +45,9 @@ safeLegacyRandomSource=false
   - 原版的默认随机数源有线程安全检查，与一些模组一同使用会引发崩溃
   - 大多数时候线程安全检查是不必要的，因为即使导致产生了相同随机数也几乎不会影响游戏行为
   - 将创建了默认随机数源的类填入这里以禁用检查
+### 'safeLegacyRandomSource'
+- 使`LegacyRandomSource`线程安全
+  - 备用方案，优先尝试 'replaceRandom'
 ## 实现原理
 在预启动阶段读取原始Mixin类文件的字节码，修改其目标类和类名，生成一份字节码。  
 
@@ -81,6 +84,9 @@ Mixin被应用时会从`MixinConfig`拿到`MixinService`拿到`ClassBytecodeProv
   - The vanilla random number generator includes thread-safety checks, which may cause crashes when used with certain mods.
   - In most cases, these thread-safety checks are unnecessary — even if they result in duplicate random values, it won't affects game behaviors.
   - Add the names of classes that create the default random instance here to disable the check.
+### 'safeLegacyRandomSource'
+- Make `LegacyRandomSource` thread-safe  
+  - Alternatively, prefer 'replaceRandom' first.
 
 ## Implementation Details
 
