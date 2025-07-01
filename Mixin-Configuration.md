@@ -6,8 +6,10 @@
 particle$noLightCache=dev.shadowsoffire.gateways.client.GatewayParticle,\
 com.chailotl.particular.particles.FireflyParticle,com.lowdragmc.photon.client.gameobject.FXObject,\
 net.diebuddies.minecraft.weather.WeatherParticle
+
 particle$noCulling=pigcart.particlerain.particle.GroundFogParticle,\
 com.lowdragmc.photon.client.gameobject.FXObject
+
 particle$lockRequired=yesman.epicfight.client.particle.TrailParticle,\
 com.dfdyz.epicacg.client.particle.BloomTrailParticle,\
 com.brandon3055.draconicevolution.client.render.effect.ExplosionFX,\
@@ -16,11 +18,17 @@ com.lowdragmc.photon.client.gameobject.emitter.Emitter,\
 com.lowdragmc.photon.client.gameobject.emitter.particle.ParticleEmitter,\
 com.lowdragmc.photon.client.gameobject.emitter.beam.BeamEmitter,\
 com.lowdragmc.photon.client.gameobject.emitter.trail.TrailEmitter
+
 particle$lockProvider=yesman.epicfight.client.particle.TrailParticle,\
 com.dfdyz.epicacg.client.particle.BloomTrailParticle,\
 com.brandon3055.draconicevolution.client.render.effect.ExplosionFX,\
 com.brandon3055.draconicevolution.client.render.effect.CrystalFXWireless,\
 com.lowdragmc.photon.client.gameobject.FXObject
+
+replaceRandom=appeng.client.render.effects.LightningArcFX,\
+appeng.client.render.effects.LightningFX
+
+safeLegacyRandomSource=false
 ```
 ### 'particle$noCulling'
 - 对特定的粒子类禁用剔除
@@ -32,6 +40,11 @@ com.lowdragmc.photon.client.gameobject.FXObject
 - 有时一个类不会同时实现`tick`和`render`方法，此时需要：
   - 将实现了实现`tick`或`render`方法的**最终子类**加入'particle$lockRequired'
   - 将实现了实现`tick`或`render`方法的**最终子类**的**最小公共父类**加入'particle$lockProvider'
+### 'replaceRandom'
+- 替换随机数源
+  - 原版的默认随机数源有线程安全检查，与一些模组一同使用会引发崩溃
+  - 大多数时候线程安全检查是不必要的，因为即使导致产生了相同随机数也几乎不会影响游戏行为
+  - 将创建了默认随机数源的类填入这里以禁用检查
 ## 实现原理
 在预启动阶段读取原始Mixin类文件的字节码，修改其目标类和类名，生成一份字节码。  
 
@@ -63,6 +76,11 @@ Mixin被应用时会从`MixinConfig`拿到`MixinService`拿到`ClassBytecodeProv
 - Sometimes a class does not implement both `tick` and `render` methods, in which case:
   - Add the **final subclass** that implements either `tick` or `render` to `'particle$lockRequired'`
   - Add the **minimal common parent class** of that **final subclass** to `'particle$lockProvider'`
+### 'replaceRandom'
+- Replace default random number source
+  - The vanilla random number generator includes thread-safety checks, which may cause crashes when used with certain mods.
+  - In most cases, these thread-safety checks are unnecessary — even if they result in duplicate random values, it won't affects game behaviors.
+  - Add the names of classes that create the default random instance here to disable the check.
 
 ## Implementation Details
 
