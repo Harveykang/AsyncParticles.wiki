@@ -63,7 +63,7 @@ Mixin被应用时会从`MixinConfig`拿到`MixinService`拿到`ClassBytecodeProv
 
 另外还需要通过MixinSquared的MixinCanceller取消原始Mixin的注入。  
 
-具体实现见[此处](https://github.com/Harveykang/AsyncParticles/tree/1.20.1/2.0-dev/common/src/main/java/fun/qu_an/minecraft/asyncparticles/client/coremod/mixin_extension/target_modifier)。
+具体实现见[此处](https://github.com/Harveykang/AsyncParticles/tree/1.20.1/2.0-dev/common/src/main/java/fun/qu_an/minecraft/asyncparticles/client/coremod/mixin_extension/class_adjuster)。
 
 # The following content was translated by [Qwen 3](https://qwenlm.github.io/blog/qwen3/).
 
@@ -104,4 +104,4 @@ By replacing the `MixinService` in the `MixinConfig` corresponding to our `xxx.m
 
 Additionally, the original Mixin injection must be canceled using MixinSquared's `MixinCanceller`.
 
-The specific implementation can be found [here](https://github.com/Harveykang/AsyncParticles/tree/1.20.1/2.0-dev/common/src/main/java/fun/qu_an/minecraft/asyncparticles/client/coremod/mixin_extension/target_modifier).
+The specific implementation can be found [here](https://github.com/Harveykang/AsyncParticles/tree/1.20.1/2.0-dev/common/src/main/java/fun/qu_an/minecraft/asyncparticles/client/coremod/mixin_extension/class_adjuster).
